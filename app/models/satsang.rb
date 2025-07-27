@@ -1,0 +1,5 @@
+
+
+class Satsang < ApplicationRecord
+  has_one_attached :audio_recording
+end

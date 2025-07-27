@@ -1,0 +1,21 @@
+<h1>Bhajan Signup Details</h1>
+<p>
+  <strong>Bhajan:</strong> <%= @user_song.song&.title %><br>
+  <strong>User:</strong> <%= @user_song.user&.name || @user_song.user&.email %><br>
+  <strong>Key/Scale:</strong> <%= @user_song.probable_keys %><br>
+  <!-- in_layamritam field removed -->
+  <strong>Recording:</strong>
+  <% if @user_song.audio_recording.attached? %>
+    <% if current_user&.respond_to?(:director?) && current_user.director? %>
+      <audio controls>
+        <source src="<%= url_for(@user_song.audio_recording) %>">
+      </audio>
+    <% else %>
+      (Recording available to directors only)
+    <% end %>
+  <% else %>
+    No recording
+  <% end %>
+</p>
+<%= link_to 'Edit', edit_user_song_path(@user_song) %> |
+<%= link_to 'Back', user_songs_path %>

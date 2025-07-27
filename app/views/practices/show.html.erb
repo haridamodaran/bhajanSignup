@@ -1,0 +1,28 @@
+<h1>Practice Details</h1>
+
+<p>
+  <strong>Scheduled At:</strong>
+  <%= @practice.scheduled_at %>
+</p>
+<p>
+  <strong>Location:</strong>
+  <%= @practice.location %>
+</p>
+<p>
+  <strong>Notes:</strong>
+  <%= @practice.notes %>
+</p>
+
+<% if @practice.audio_recording.attached? %>
+  <p>
+    <strong>Audio Recording:</strong><br>
+    <audio controls>
+      <source src="<%= url_for(@practice.audio_recording) %>" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <br>
+    <%= link_to 'Download Audio', url_for(@practice.audio_recording), download: true %>
+  </p>
+<% else %>
+  <p>No audio recording uploaded.</p>
+<% end %>

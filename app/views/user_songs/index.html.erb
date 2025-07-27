@@ -1,0 +1,118 @@
+<h1>Bhajan Signups</h1>
+
+<%= form_with url: user_songs_path, method: :get, local: true do |form| %>
+  <div class="field">
+    <%= form.label :date, "Filter by Date" %>
+    <%= form.date_field :date, value: params[:date], data: { bold_dates: UserSong.distinct.pluck(:date).compact.map(&:to_s).join(',') } %>
+    <%= form.label :approved, "Approved?" %>
+    <%= form.select :approved, [['All', ''], ['Pending', 'pending'], ['Yes', 'yes'], ['No', 'no']], selected: params[:approved], include_blank: false %>
+    <%= form.submit "Filter" %>
+    <% if params[:date].present? || params[:approved].present? %>
+      <%= link_to 'Clear', user_songs_path %>
+    <% end %>
+  </div>
+<% end %>
+<style>
+  table.bhajan-signups {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  table.bhajan-signups th, table.bhajan-signups td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    text-align: left;
+  }
+  table.bhajan-signups th {
+    background: #f8f8f8;
+  }
+  .inline-button {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+    display: inline;
+  }
+</style>
+<table class="bhajan-signups">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Bhajan</th>
+      <th>User</th>
+      <th>Key/Scale</th>
+      <th>Recording</th>
+      <th>Approved?</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @user_songs.each do |signup| %>
+      <tr>
+        <td><%= signup.date %></td>
+        <td><%= signup.song&.title %></td>
+        <td><%= signup.user&.name || signup.user&.email %></td>
+        <td><%= signup.probable_keys %></td>
+        <td>
+          <% if signup.audio_recording.attached? %>
+            <audio controls>
+              <source src="<%= url_for(signup.audio_recording) %>">
+            </audio>
+          <% else %>
+            No recording
+          <% end %>
+        </td>
+        <td>
+          <% if signup.approved == 'yes' %>
+            Yes
+          <% elsif signup.approved == 'no' %>
+            No
+          <% else %>
+            Pending
+          <% end %>
+        </td>
+        <td>
+          <%= link_to 'Show', signup %> |
+          <%= link_to 'Edit', edit_user_song_path(signup) %> |
+          <%= button_to 'Delete', signup, method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: 'inline-button' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<%= link_to 'Sign Up for a Bhajan', new_user_song_path %>
+<% if current_user&.director? %>
+  <button id="finalize-email-btn" type="button">Finalize and Email List</button>
+  <form id="finalize-email-form" action="<%= finalize_and_email_user_songs_path %>" method="post" style="display:none;">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+  </form>
+  <div id="finalize-modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.4); z-index:1000;">
+    <div style="background:#fff; max-width:400px; margin:10vh auto; padding:2em; border-radius:8px; box-shadow:0 2px 12px #0003;">
+      <h3>Finalize and Email List</h3>
+      <p>This will email the finalized list of approved signups to all users. Are you sure you want to proceed?</p>
+      <button id="modal-cancel" style="margin-right:1em;">Cancel</button>
+      <button id="modal-proceed" style="background:#007bff; color:#fff;">Proceed</button>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('finalize-email-btn');
+      var modal = document.getElementById('finalize-modal');
+      var cancel = document.getElementById('modal-cancel');
+      var proceed = document.getElementById('modal-proceed');
+      var form = document.getElementById('finalize-email-form');
+      if (btn && modal && cancel && proceed && form) {
+        btn.onclick = function() { modal.style.display = 'block'; };
+        cancel.onclick = function() { modal.style.display = 'none'; };
+        proceed.onclick = function() { form.submit(); modal.style.display = 'none'; };
+      }
+    });
+  </script>
+  <% if notice %>
+    <div style="color: green; font-weight: bold; margin-top: 1em;">
+      <%= notice %>
+    </div>
+  <% end %>
+<% end %>

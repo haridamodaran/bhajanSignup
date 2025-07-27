@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  song: one
+  key: MyString
+  performed_at: 2025-07-26 15:37:29
+
+two:
+  user: two
+  song: two
+  key: MyString
+  performed_at: 2025-07-26 15:37:29

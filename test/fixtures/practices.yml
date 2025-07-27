@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  scheduled_at: 2025-07-26 15:36:09
+  location: MyString
+  notes: MyText
+
+two:
+  scheduled_at: 2025-07-26 15:36:09
+  location: MyString
+  notes: MyText

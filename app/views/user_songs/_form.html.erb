@@ -1,0 +1,47 @@
+<h1>Sign Up for a Bhajan</h1>
+<%= form_with(model: @user_song, local: true, html: { multipart: true }) do |form| %>
+  <% if @user_song.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@user_song.errors.count, "error") %> prohibited this signup from being saved:</h2>
+      <ul>
+      <% @user_song.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :date, "Date" %>
+    <%= form.date_field :date, value: @user_song.date %>
+  </div>
+
+  <div class="field">
+    <%= form.label :song_name, "Bhajan" %>
+    <%= form.text_field :song_name, value: @user_song.song&.title %>
+  </div>
+
+
+  <div class="field">
+    <%= form.label :probable_keys, "Key/Scale" %>
+    <%= form.select :probable_keys, ['A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#'], { include_blank: true } %>
+  </div>
+
+
+
+  <div class="field">
+    <%= form.label :audio_recording, "Upload your recording" %>
+    <%= form.file_field :audio_recording %>
+  </div>
+
+  <% if current_user&.respond_to?(:director?) && current_user.director? %>
+    <div class="field">
+      <%= form.label :approved, "Approved?" %>
+      <%= form.select :approved, [['Pending', 'pending'], ['Yes', 'yes'], ['No', 'no']], selected: @user_song.approved || 'pending' %>
+    </div>
+  <% end %>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

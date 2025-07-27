@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: damo
+  host: localhost
+  port: 5432
+
+development:
+  <<: *default
+  database: music_practice_development
+
+test:
+  <<: *default
+  database: music_practice_test
+
+production:
+  <<: *default
+  url: <%= ENV['DATABASE_URL'] %>

@@ -1,0 +1,28 @@
+<h1>Satsang Details</h1>
+
+<p>
+  <strong>Event Date:</strong>
+  <%= @satsang.event_date %>
+</p>
+<p>
+  <strong>Location:</strong>
+  <%= @satsang.location %>
+</p>
+<p>
+  <strong>Notes:</strong>
+  <%= @satsang.notes %>
+</p>
+
+<% if @satsang.audio_recording.attached? %>
+  <p>
+    <strong>Audio Recording:</strong><br>
+    <audio controls>
+      <source src="<%= url_for(@satsang.audio_recording) %>" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+    <br>
+    <%= link_to 'Download Audio', url_for(@satsang.audio_recording), download: true %>
+  </p>
+<% else %>
+  <p>No audio recording uploaded.</p>
+<% end %>

@@ -1,0 +1,21 @@
+<h1>Finalized Bhajan Signup List</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Bhajan</th>
+      <th>User</th>
+      <th>Key/Scale</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @user_songs.each do |signup| %>
+      <tr>
+        <td><%= signup.date %></td>
+        <td><%= signup.song&.title %></td>
+        <td><%= signup.user&.name || signup.user&.email %></td>
+        <td><%= signup.probable_keys %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

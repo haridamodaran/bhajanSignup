@@ -1,0 +1,21 @@
+<h1>Past Satsangs</h1>
+
+<% if @satsangs.any? %>
+  <ul>
+    <% @satsangs.each do |satsang| %>
+      <li>
+        <strong><%= satsang.event_date %></strong> at <%= satsang.location %>
+        <br>
+        <%= link_to 'Show', satsang_path(satsang) %>
+        |
+        <%= link_to 'Edit', edit_satsang_path(satsang) %>
+        |
+        <%= link_to 'Delete', satsang_path(satsang), method: :delete, data: { confirm: 'Are you sure?' } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No satsangs found.</p>
+<% end %>
+
+<%= link_to 'New Satsang', new_satsang_path %>
